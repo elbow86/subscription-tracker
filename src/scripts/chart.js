@@ -27,6 +27,10 @@ async function loadSubscriptions() {
 }
 
 function renderChart() {
+    const theme = getComputedStyle(document.documentElement);
+    const accent = theme.getPropertyValue('--accent').trim();
+    const muted = theme.getPropertyValue('--muted').trim();
+    const border = theme.getPropertyValue('--border').trim();
     const ctx = document.getElementById('costChart').getContext('2d');
     
     // Filter subscriptions with known prices
@@ -62,8 +66,8 @@ function renderChart() {
             datasets: [{
                 label: 'Annual Cost',
                 data: data,
-                backgroundColor: 'rgba(242, 106, 46, 0.8)',
-                borderColor: 'rgba(242, 106, 46, 1)',
+                backgroundColor: accent,
+                borderColor: accent,
                 borderWidth: 2,
                 borderRadius: 8,
                 borderSkipped: false,
@@ -89,21 +93,27 @@ function renderChart() {
             scales: {
                 x: {
                     beginAtZero: true,
+                    grid: { color: border },
                     title: {
+                        color: muted,
                         display: true,
                         text: 'Annual Cost (sorted highest to lowest)'
                     },
                     ticks: {
+                        color: muted,
                         callback: function(value) {
                             return '$' + value;
                         }
                     }
                 },
                 y: {
+                    grid: { color: border },
                     ticks: {
+                        color: muted,
                         autoSkip: false
                     },
                     title: {
+                        color: muted,
                         display: true,
                         text: 'Subscription Name'
                     }
@@ -112,6 +122,10 @@ function renderChart() {
         }
     });
 }
+
+document.addEventListener('themechange', () => {
+    if (window.subscriptionChart) renderChart();
+});
 
 // Initialize when DOM is ready
 if (document.readyState === 'loading') {

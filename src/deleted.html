@@ -7,10 +7,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="scripts/theme.js"></script>
     <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/themes.css">
 </head>
 <body>
     <div class="page">
+        <div class="theme-toolbar">
+            <button type="button" class="nav-link theme-toggle" popovertarget="theme-picker">Themes</button>
+            <div id="theme-picker" class="theme-picker" popover>
+                <fieldset>
+                    <legend>Choose a theme</legend>
+                    <div class="theme-options"></div>
+                </fieldset>
+            </div>
+        </div>
         <header class="hero">
             <div class="hero-copy">
                 <p class="eyebrow"><a href="/" class="back-link">← Back to Subscriptions</a></p>
